@@ -1,0 +1,57 @@
+{% extends "headers.html" %}
+{% block content %}
+
+<!-- Main Content -->
+<main class="bg-light bg-gradient" style="margin-top: 0;">
+  <h2 class="display-1 text-center" style="margin-top: 145px;"> About TravelEase.com</h2>
+
+
+  <div class="card border-primary" style="border-left-width: thick">
+
+    <div class="card-body">
+      <img src="{{url_for('static',filename='logo.svg')}}" class="img-fluid" alt="About Us" style="border-radius: 10px; float: right; width: 30%; height: 30%;"/>
+
+      <p class="card-text">
+        Welcome to TravelEase.com — your modern companion for effortless, weather-aware itinerary planning.
+        Tell us where and when, and we’ll help you craft a smart, budget-friendly plan.
+      </p>
+      <p class="card-text">
+        On behalf of our vision to streamline and make travel accessible to budget
+        conscious travelers like you by making the process simple and easy to
+        navigate. Whether it is a solo, family adventure, or a group travel, our
+        platform gives you all that you need to have created tailor made
+        itineraries that combine your interests and taste.
+      </p>
+      <p class="card-text">
+        Modern technology called for fast-tracking of decision making. To help
+        travelers in the process Travel-Itinerary Generator platform ate a step
+        forward. It combines artificial intelligence, data analysis, and
+        user-friendly interfaces to deliver an exceptional convenience and
+        efficiency. Every step of your travel, from destination recommendation to
+        real-time updates, budget management, and offline vive, we ensure
+        precaution.
+      </p>
+      <p class="card-text">
+        We believe planning should be delightful, not draining. With TravelEase.com, you’ll spend less time researching and more time enjoying the journey.
+      </p>
+    </div>
+  </div>
+</main>
+
+
+<!-- Footer -->
+
+<footer class="jumbotron text-center text-white fixed-bottom" style="background-color: #030303">
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(255, 255, 255, 0)">
+    <p>&copy {{now.year}} Copyright</p>
+    <p>
+      Made With 🩷 By
+      <a style="color: #0ed9ddd6; text-decoration: none" href="#">TravelEase.com</a>
+    </p>
+  </div>
+</footer>
+{% endblock %}
+</body>
+
+</html>

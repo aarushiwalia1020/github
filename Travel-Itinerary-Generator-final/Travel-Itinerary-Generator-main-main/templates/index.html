@@ -1,0 +1,117 @@
+{% extends "headers.html" %}
+{% block content %}
+    <!-- Main Content -->
+    
+
+    <main>
+      <section class="py-5 bg-body-tertiary rounded-3" style="margin-top: -40px;">
+        <div class="container py-5">
+          <div class="row align-items-center">
+            <div class="col-lg-7 mb-4 mb-lg-0">
+              <h1 class="display-4 fw-bold">Plan smarter with <span class="text-primary">TravelEase.com</span></h1>
+              <p class="lead text-secondary mb-3">Instant weather-aware itineraries with budget-friendly suggestions. Just enter your route and dates.</p>
+            </div>
+            <div class="col-lg-5">
+              <div class="card shadow border-0">
+                <div class="card-body p-4">
+                  <h5 class="fw-semibold mb-3">Create your itinerary</h5>
+                  
+                  <form action="/" method="POST" class="row g-3">
+                    <div class="col-12">
+                      <label for="source" class="form-label">From</label>
+                      <input type="text" class="form-control" name="source" id="source" placeholder="City, State, Country" required />
+                    </div>
+                    <div class="col-12">
+                      <label for="destination" class="form-label">To</label>
+                      <input type="text" class="form-control" name="destination" id="destination" placeholder="City, State, Country" required />
+                    </div>
+                    <div class="col-6">
+                      <label for="date" class="form-label">Travel Date</label>
+                      <input type="date" class="form-control" name="date" id="date" required />
+                    </div>
+                    <div class="col-6">
+                      <label for="return" class="form-label">Return Date</label>
+                      <input type="date" class="form-control" name="return" id="return" required />
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-primary w-100">Generate Plan</button>
+                    </div>
+                    <div class="col-12 text-center">
+                      <img id="loading" style="display: none;" src="{{url_for('static',filename='loading.gif')}}" alt="Loading..." />
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!--
+      DESCRIPTION: This code block contains a form that allows users to input their boarding point, destination, and date of travel. 
+      The form has a submit button that sends the user's input to the server for processing.
+      -->
+      
+    </main>
+
+
+    
+    
+
+    <!-- Footer -->
+
+    <footer
+      class="jumbotron text-center text-white fixed-bottom"
+      style="background-color: #030303"
+    >
+      <!-- Copyright -->
+      <div
+        class="text-center p-3"
+        style="background-color: rgba(255, 255, 255, 0)"
+      >
+        <p>&copy {{now.year}} Copyright</p>
+        <p>
+          Made With 🩷 By
+          <a style="color: #0ed9ddd6; text-decoration: none" href="#"
+            >TravelEase.com</a
+          >
+        </p>
+      </div>
+    </footer>
+    <script
+      async
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- 
+    This script sets a timeout function to remove all elements with the class "alert" after a certain duration. 
+    It first sets the opacity of the elements to 0 to initiate the transition, and then removes the elements after the transition duration. 
+    The delay for the transition duration can be adjusted by changing the value of the second setTimeout function. 
+    -->
+    <script>
+      setTimeout(function () {
+        const alerts = document.querySelectorAll(".alert");
+
+        alerts.forEach(function (alert) {
+          // Set opacity to 0 to initiate the transition
+          alert.style.opacity = 0;
+        });
+
+        // After the transition duration, remove the alert elements
+        setTimeout(function () {
+          alerts.forEach(function (alert) {
+            alert.style.display = "none";
+          });
+        }, 1000); // Adjust this delay to match your transition duration (in this case, 1 second)
+      }, 5000); // Adjust this delay to match your transition duration (in this case, 3 seconds)
+
+      // Load the loading gif on click or enter of submit button in form
+      document.querySelector('form').addEventListener('submit', function() {
+        document.getElementById('loading').style.display = 'block';
+      });
+  </script>
+  
+    {% endblock %}
+    </body>
+</html>
